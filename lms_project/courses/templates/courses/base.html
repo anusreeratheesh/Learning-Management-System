@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>LMS Platform</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        nav {
+            background: #263859;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #263859;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .card {
+            background: #eee;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <a href="{% url 'course_list' %}">Home</a>
+
+    {% if user.is_authenticated %}
+
+        {% if user.profile.role == 'Student' %}
+
+            <a href="{% url 'dashboard' %}">My Dashboard</a>
+
+        {% elif user.profile.role == 'Instructor' %}
+
+            <a href="{% url 'create_course' %}">Create Course</a>
+
+        {% endif %}
+
+        <span style="color:white;">
+            Welcome, {{ user.username }}
+        </span>
+
+        <form method="POST" action="{% url 'logout' %}"
+              style="display:inline;">
+
+            {% csrf_token %}
+
+            <button type="submit">Logout</button>
+
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">Login</a>
+
+        <a href="{% url 'signup' %}">Register</a>
+
+    {% endif %}
+
+</nav>
+
+
+<div class="container">
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <p>{{ message }}</p>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    {% block content %}
+
+    {% endblock %}
+
+</div>
+
+</body>
+
+</html>

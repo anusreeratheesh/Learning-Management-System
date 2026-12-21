@@ -1,0 +1,19 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+
+<h2>Add / Edit Lesson</h2>
+
+<h3>Course: {{ course.title }}</h3>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Save Lesson</button>
+
+</form>
+
+{% endblock %}

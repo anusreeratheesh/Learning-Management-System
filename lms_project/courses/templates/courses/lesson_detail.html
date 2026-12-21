@@ -1,0 +1,154 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* Lesson Container */
+
+.lesson-container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+}
+
+/* Lesson Heading */
+
+.lesson-container h2 {
+    color: #263859;
+    margin-bottom: 10px;
+}
+
+.course-name {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Lesson Content */
+
+.lesson-content {
+    background: #f8f9fa;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+/* Common Button */
+
+.action-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 10px 5px 5px 0;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    color: white;
+    opacity: 0.85;
+}
+
+/* Complete Button */
+
+.complete-btn {
+    background-color: #198754;
+}
+
+.complete-btn:hover {
+    background-color: #146c43;
+}
+
+/* Back Button */
+
+.back-btn {
+    background-color: #263859;
+}
+
+.back-btn:hover {
+    background-color: #405d91;
+}
+
+/* Completed Status */
+
+.completed-status {
+    color: #198754;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+</style>
+
+
+<div class="lesson-container">
+
+    <!-- Lesson Heading -->
+
+    <h2>{{ lesson.title }}</h2>
+
+    <p class="course-name">
+        Course: {{ lesson.course.title }}
+    </p>
+
+    <hr>
+
+
+    <!-- Lesson Content -->
+
+    <div class="lesson-content">
+
+        {{ lesson.content|linebreaks }}
+
+    </div>
+
+
+    <!-- Completion Status -->
+
+    {% if enrollment %}
+
+        {% if lesson in enrollment.completed_lessons.all %}
+
+            <p class="completed-status">
+                ✓ This lesson is completed!
+            </p>
+
+        {% else %}
+
+            <form method="POST"
+                  action="{% url 'complete_lesson' lesson.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="action-btn complete-btn">
+                    ✓ Mark as Completed
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    {% endif %}
+
+
+    <hr>
+
+
+    <!-- Back to Course Button -->
+
+    <a href="{% url 'course_detail' lesson.course.id %}"
+       class="action-btn back-btn">
+        ← Back to Course
+    </a>
+
+</div>
+
+
+{% endblock %}

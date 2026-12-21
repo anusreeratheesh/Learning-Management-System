@@ -1,0 +1,182 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+
+<style>
+
+.dashboard-title {
+    color: #263859;
+    margin-bottom: 8px;
+}
+
+.dashboard-subtitle {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.course-card {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.course-card h3 {
+    color: #263859;
+    margin-top: 0;
+}
+
+.course-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.lesson-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    margin: 10px 0;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.lesson-name {
+    color: #333;
+    font-weight: 500;
+}
+
+.status {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.completed {
+    color: #198754;
+}
+
+.pending {
+    color: #dc3545;
+}
+
+.view-btn {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #263859;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.view-btn:hover {
+    background: #405d91;
+    color: white;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+}
+
+</style>
+
+
+<h2 class="dashboard-title">My Learning Dashboard</h2>
+
+<p class="dashboard-subtitle">
+    Welcome! Continue your learning journey.
+</p>
+
+
+{% for enrollment in enrollments %}
+
+    <div class="course-card">
+
+        <h3>{{ enrollment.course.title }}</h3>
+
+        <p class="course-info">
+            <strong>Instructor:</strong>
+            {{ enrollment.course.instructor.username }}
+        </p>
+
+        <p class="course-info">
+            <strong>Enrolled On:</strong>
+            {{ enrollment.enrolled_at|date:"d-m-Y" }}
+        </p>
+
+        <p class="course-info">
+            <strong>Completed Lessons:</strong>
+            {{ enrollment.completed_lessons.count }}
+            /
+            {{ enrollment.course.lessons.count }}
+        </p>
+
+        <hr>
+
+        <h4>Course Lessons</h4>
+
+        {% for lesson in enrollment.course.lessons.all %}
+
+            <div class="lesson-item">
+
+                <div>
+
+                    <span class="lesson-name">
+                        {{ lesson.order }}. {{ lesson.title }}
+                    </span>
+
+                    <br>
+
+                    {% if lesson in enrollment.completed_lessons.all %}
+
+                        <span class="status completed">
+                            ✓ Completed
+                        </span>
+
+                    {% else %}
+
+                        <span class="status pending">
+                            ○ Not Completed
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <a href="{% url 'lesson_detail' lesson.id %}"
+                   class="view-btn">
+                    View Lesson
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <p>No lessons available in this course.</p>
+
+        {% endfor %}
+
+    </div>
+
+{% empty %}
+
+    <div class="empty-message">
+
+        <h3>No Courses Enrolled Yet!</h3>
+
+        <p>Explore available courses and start learning.</p>
+
+        <a href="{% url 'course_list' %}" class="view-btn">
+            Explore Courses
+        </a>
+
+    </div>
+
+{% endfor %}
+
+{% endblock %}

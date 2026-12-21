@@ -1,0 +1,70 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+
+<style>
+
+.auth-container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.auth-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background-color: #263859;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.auth-btn:hover {
+    background-color: #405d91;
+    color: white;
+}
+
+.login-btn {
+    background-color: #198754;
+}
+
+.login-btn:hover {
+    background-color: #146c43;
+}
+
+</style>
+
+
+<div class="auth-container">
+
+    <h2>Login</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="auth-btn login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <hr>
+
+    <p>Don't have an account?</p>
+
+    <a href="{% url 'signup' %}" class="auth-btn">
+        Register
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* Action Buttons */
+
+.action-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    margin: 5px 5px 5px 0;
+    text-decoration: none;
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    color: white;
+    opacity: 0.85;
+}
+
+/* Button Colors */
+
+.add-btn {
+    background-color: #198754;
+}
+
+.edit-btn {
+    background-color: #0d6efd;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+}
+
+.view-btn {
+    background-color: #263859;
+}
+
+/* Lesson Card */
+
+.card {
+    background: #f8f9fa;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.action-buttons {
+    margin-top: 12px;
+}
+
+</style>
+
+
+<!-- Course Details -->
+
+<h2>{{ course.title }}</h2>
+
+<div>
+    {{ course.description|linebreaks }}
+</div>
+
+<p>
+    <strong>Instructor:</strong>
+    {{ course.instructor.username }}
+</p>
+
+
+<!-- Course Actions -->
+
+{% if user.is_authenticated %}
+
+    {% if user.profile.role == 'Instructor' %}
+
+        {% if course.instructor == user %}
+
+            <div class="action-buttons">
+
+                <a href="{% url 'edit_course' course.id %}"
+                   class="action-btn edit-btn">
+                    Edit Course
+                </a>
+
+                <a href="{% url 'delete_course' course.id %}"
+                   class="action-btn delete-btn">
+                    Delete Course
+                </a>
+
+                <a href="{% url 'create_lesson' course.id %}"
+                   class="action-btn add-btn">
+                    + Add Lesson
+                </a>
+
+            </div>
+
+        {% endif %}
+
+
+    {% elif user.profile.role == 'Student' %}
+
+        {% if enrollment %}
+
+            <p>You are enrolled in this course.</p>
+
+            <a href="{% url 'dashboard' %}"
+               class="action-btn view-btn">
+                My Dashboard
+            </a>
+
+        {% else %}
+
+            <form method="POST"
+                  action="{% url 'enroll_course' course.id %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="action-btn add-btn">
+                    Enroll Now
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    {% endif %}
+
+{% endif %}
+
+
+<hr>
+
+<!-- Course Lessons -->
+
+<h3>Course Lessons</h3>
+
+{% for lesson in course.lessons.all %}
+
+    <div class="card">
+
+        <h4>
+            {{ lesson.order }}. {{ lesson.title }}
+        </h4>
+
+        {% if user.is_authenticated %}
+
+            <div class="action-buttons">
+
+                <a href="{% url 'lesson_detail' lesson.id %}"
+                   class="action-btn view-btn">
+                    View Lesson
+                </a>
+
+
+                {% if user.profile.role == 'Instructor' and course.instructor == user %}
+
+                    <a href="{% url 'edit_lesson' lesson.id %}"
+                       class="action-btn edit-btn">
+                        Edit Lesson
+                    </a>
+
+                    <a href="{% url 'delete_lesson' lesson.id %}"
+                       class="action-btn delete-btn">
+                        Delete Lesson
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p>Login to view lessons.</p>
+
+        {% endif %}
+
+    </div>
+
+{% empty %}
+
+    <p>No lessons added yet.</p>
+
+{% endfor %}
+
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'courses/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* Course Card */
+
+.course-card {
+    background: #f8f9fa;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* View Course Button */
+
+.action-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #263859;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #405d91;
+    color: white;
+}
+
+</style>
+
+
+<h2>Available Courses</h2>
+
+<p>Explore our courses and start learning today!</p>
+
+
+{% for course in courses %}
+
+    <div class="course-card">
+
+        <h3>{{ course.title }}</h3>
+
+        <p>
+            {{ course.description|truncatewords:25 }}
+        </p>
+
+        <p>
+            <strong>Instructor:</strong>
+            {{ course.instructor.username }}
+        </p>
+
+        <a href="{% url 'course_detail' course.id %}"
+           class="action-btn">
+            View Course
+        </a>
+
+    </div>
+
+{% empty %}
+
+    <p>No courses available yet.</p>
+
+{% endfor %}
+
+
+{% endblock %}
