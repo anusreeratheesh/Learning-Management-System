@@ -1,3 +1,4 @@
+```
 Learning Management System (LMS)
 
 Role-Based Learning Platform
@@ -53,3 +54,4 @@ Learning-Management-System/
 │   ├── urls.py
 │   ├── admin.py
 │   └── apps.py
+```
