@@ -1,4 +1,4 @@
-```
+
 Learning Management System (LMS)
 
 Role-Based Learning Platform
@@ -24,34 +24,5 @@ Key Features
 - Student Dashboard: Displays enrolled courses and lesson completion progress.
 - Django Admin: Provides administrative management of courses, lessons, instructors, and enrollments.
 
-Database Models
 
-- Instructor
-- Course
-- Lesson
-- Enrollment
 
-Project Structure
-
-Learning-Management-System/
-│
-├── manage.py
-├── db.sqlite3
-├── requirements.txt
-│
-├── lms_project/
-│   ├── settings.py
-│   ├── urls.py
-│   ├── asgi.py
-│   └── wsgi.py
-│
-├── courses/
-│   ├── migrations/
-│   ├── templates/
-│   ├── models.py
-│   ├── views.py
-│   ├── forms.py
-│   ├── urls.py
-│   ├── admin.py
-│   └── apps.py
-```
